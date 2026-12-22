@@ -1,0 +1,648 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regression Testing | Anyuri Perez</title>
+
+<style>
+:root {
+    --background: #080e1c;
+    --panel: #101a2d;
+    --border: #263650;
+    --blue: #60a5fa;
+    --text: #edf3ff;
+    --muted: #a8b7cc;
+    --green: #34d399;
+    --red: #fb7185;
+    --yellow: #fbbf24;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 20px 6%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span { color: var(--blue); }
+
+header a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 50px 24px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(29px, 5vw, 42px);
+    margin: 8px 0;
+}
+
+h2 { font-size: 20px; }
+
+.subtitle { color: var(--muted); }
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+}
+
+.info {
+    background: #080e1c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 15px;
+    margin-top: 14px;
+}
+
+.info strong {
+    color: var(--blue);
+    display: block;
+    margin-bottom: 5px;
+}
+
+button {
+    padding: 12px 17px;
+    border-radius: 7px;
+    border: 0;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.primary {
+    background: #367df0;
+    color: white;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.test-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.test {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.test small {
+    display: block;
+    color: var(--muted);
+}
+
+.status {
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.pass { color: var(--green); }
+.fail { color: var(--red); }
+.pending { color: var(--yellow); }
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.metric {
+    background: #080e1c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+}
+
+.metric strong {
+    display: block;
+    color: var(--blue);
+    font-size: 26px;
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.message {
+    display: none;
+    padding: 14px;
+    margin-top: 15px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.message.visible { display: block; }
+.message.good { color: var(--green); background: #064e3b33; }
+.message.bad { color: var(--red); background: #88133733; }
+
+.decision {
+    border: 1px solid var(--border);
+    background: #080e1c;
+    border-radius: 9px;
+    padding: 18px;
+    margin-top: 20px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    padding: 24px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media(max-width:750px) {
+    .grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AP<span>.</span></div>
+<a href="../index.html">← Back to Portfolio</a></header>
+
+<main class="container">
+
+    <div class="eyebrow">QUALITY ASSURANCE / REGRESSION TESTING</div>
+
+    <h1>Regression Testing Dashboard</h1>
+
+    <p class="subtitle">
+        A simulated QA workflow demonstrating defect retesting,
+        software fix validation, and regression testing.
+    </p>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>Defect Overview</h2>
+
+            <div class="info">
+                <strong>DEFECT ID: BUG-002</strong>
+                Password reset link does not respond when selected.
+            </div>
+
+            <div class="info">
+                <strong>Original Behavior</strong>
+                Selecting the password reset link produced no response.
+            </div>
+
+            <div class="info">
+                <strong>Developer Fix</strong>
+                The password reset link interaction has been updated.
+            </div>
+
+            <div class="info">
+                <strong>Testing Objective</strong>
+                Confirm the fix works and verify related login functionality
+                has not been negatively affected.
+            </div>
+        
+<div class="info">
+    <strong>Steps to Reproduce</strong>
+    <ol>
+        <li>Open the simulated password reset application.</li>
+        <li>Enter a valid email address.</li>
+        <li>Select the "Forgot Password?" button.</li>
+        <li>Observe the application response.</li>
+    </ol>
+</div>
+
+<div class="info">
+    <strong>Expected Result</strong>
+    The application displays a password reset confirmation message.
+</div>
+
+<div class="info">
+    <strong>Original Actual Result</strong>
+    The password reset link produced no response when selected.
+</div>
+
+<div class="info">
+    <strong>Severity</strong>
+    Medium — password reset functionality was unavailable.
+</div>
+
+<div class="info">
+    <strong>Retest Result</strong>
+    PASS — the updated simulation displays a confirmation message for a valid email address.
+</div>
+</section>
+
+
+        <section class="card">
+            <h2>Simulated Application</h2>
+
+            <p class="subtitle">
+                Test the password reset functionality.
+
+<div class="info" style="margin-bottom:18px;">
+    <strong>Defect Simulation</strong>
+    <p>Enable this option to introduce a simulated email validation defect.</p>
+
+    <label style="display:flex; align-items:center; gap:10px; margin-top:12px;">
+        <input type="checkbox" id="simulateDefect">
+        Introduce whitespace validation defect
+    </label>
+</div>
+
+            </p>
+
+            <label for="email">Email Address</label>
+
+            <input id="email" type="email"
+                placeholder="Enter your email"
+                style="width:100%; padding:13px; background:#080e1c;
+                border:1px solid var(--border); border-radius:7px;
+                color:white;">
+
+            <button class="primary" id="resetLink">
+                Forgot Password?
+            </button>
+
+            <div id="appMessage" class="message" role="status" aria-live="polite"></div>
+
+            <p class="subtitle" style="font-size:13px;">
+                This is a simulated application. No real email is sent.
+            </p>
+        </section>
+
+    </div>
+
+    <section class="card" style="margin-top:22px;">
+
+        <h2>Regression Test Execution</h2>
+
+        <p class="subtitle">
+            Run each test after the simulated developer fix.
+        </p>
+
+        <div class="test-list">
+
+            <div class="test">
+                <div>
+                    <strong>RT-001: Valid Email Accepted</strong>
+<small>Verify a correctly formatted email passes validation.</small>
+                </div>
+                <span id="rt001" class="status">Not run</span>
+            </div>
+
+            <div class="test">
+                <div>
+                    <strong>RT-002: Empty Email Rejected</strong>
+<small>Verify an empty email address fails validation.</small>
+                </div>
+                <span id="rt002" class="status">Not run</span>
+            </div>
+
+            <div class="test">
+                <div>
+                    <strong>RT-003: Invalid Email Rejected</strong>
+<small>Verify an incorrectly formatted email fails validation.</small>
+                </div>
+                <span id="rt003" class="status">Not run</span>
+            </div>
+
+            <div class="test">
+                <div>
+                    <strong>RT-004: Whitespace Email Rejected</strong>
+<small>Verify spaces without an email address fail validation.</small>
+                </div>
+                <span id="rt004" class="status">Not run</span>
+            </div>
+
+        </div>
+
+        <button class="primary" id="runTests">
+            Run Regression Tests
+        </button>
+
+        <button class="secondary" id="resetTests">
+            Reset Results
+        </button>
+
+        <div class="summary">
+            <div class="metric">
+                <strong id="total">0</strong>
+                <span>EXECUTED</span>
+            </div>
+
+            <div class="metric">
+                <strong id="passed">0</strong>
+                <span>PASSED</span>
+            </div>
+
+            <div class="metric">
+                <strong id="failed">0</strong>
+                <span>FAILED</span>
+            </div>
+        </div>
+
+        <div class="decision">
+            <strong>QA Release Recommendation</strong>
+            <p id="decision" class="subtitle">
+                Run the regression tests to generate a QA recommendation.
+            </p>
+        </div>
+
+    <div class="info">
+    <h2>QA Test Evidence</h2>
+
+    <div class="info">
+        <strong>Test Scenario 1: Defect Disabled</strong>
+        <p>All four regression tests passed when email validation was functioning correctly.</p>
+    </div>
+
+    <div class="info">
+        <strong>Test Scenario 2: Defect Enabled</strong>
+        <p>The whitespace-only email validation defect was introduced. RT-004 failed as expected, while the other tests passed.</p>
+    </div>
+
+    <div class="info">
+        <strong>QA Conclusion</strong>
+        <p>The regression suite identified the simulated defect and confirmed the expected application behavior after the defect was disabled.</p>
+    </div>
+
+    <p class="subtitle">
+        Note: Results are from an interactive software testing simulation.
+    </p>
+</div>
+<section class="card" style="margin-top:22px;">
+    <h2>Defect Report</h2>
+
+    <div class="info">
+        <strong>Defect ID:</strong> BUG-003
+    </div>
+
+    <div class="info">
+        <strong>Severity:</strong> Medium
+    </div>
+
+    <div class="info">
+        <strong>Expected Result:</strong>
+        Whitespace-only email addresses should be rejected.
+    </div>
+
+    <div class="info">
+        <strong>Actual Result:</strong>
+        When the simulated defect is enabled, whitespace-only email input is incorrectly accepted.
+    </div>
+
+    <div class="info">
+        <strong>Steps to Reproduce:</strong>
+        <ol>
+            <li>Enable the whitespace validation defect.</li>
+            <li>Run the regression tests.</li>
+            <li>Review RT-004.</li>
+            <li>Observe the failed validation result.</li>
+        </ol>
+    </div>
+
+    <div class="info">
+        <strong>Status:</strong>
+<span id="defectStatus">Not yet tested</span>    </div>
+</section>
+    <section class="card" style="margin-top:22px;">
+        <h2>Testing Summary</h2>
+
+        <p class="subtitle">
+            Regression testing helps verify that a software change
+            resolves the reported defect without breaking existing
+            application functionality.
+        </p>
+
+        <p class="subtitle">
+            Testing scope: defect retesting, functional testing,
+            regression testing, and fix validation.
+        </p>
+    </section>
+
+</main>
+
+<footer>
+    Regression Testing Demonstration | Created by Anyuri Perez
+</footer>
+
+<script>
+let fixApplied = true;
+
+const results = {
+    total: 0,
+    passed: 0,
+    failed: 0
+};
+
+function showAppMessage(message, good) {
+    const box = document.getElementById("appMessage");
+    box.textContent = message;
+    box.className = "message visible " + (good ? "good" : "bad");
+}
+
+document.getElementById("resetLink").addEventListener("click", function() {
+    const email = document.getElementById("email").value.trim();
+
+    if (!email) {
+        showAppMessage("Please enter an email address.", false);
+        return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        showAppMessage("Please enter a valid email address.", false);
+        return;
+    }
+
+    showAppMessage(
+        "Success! A simulated password reset confirmation was displayed.",
+        true
+    );
+});
+
+function record(id, passed) {
+    const element = document.getElementById(id);
+
+    if (element.dataset.run !== "true") {
+        results.total++;
+    } else if (element.dataset.result === "pass") {
+        results.passed--;
+    } else {
+        results.failed--;
+    }
+
+    if (passed) {
+        results.passed++;
+        element.textContent = "PASS";
+        element.className = "status pass";
+        element.dataset.result = "pass";
+    } else {
+        results.failed++;
+        element.textContent = "FAIL";
+        element.className = "status fail";
+        element.dataset.result = "fail";
+    }
+
+    element.dataset.run = "true";
+}
+
+function updateSummary() {
+    document.getElementById("total").textContent = results.total;
+    document.getElementById("passed").textContent = results.passed;
+    document.getElementById("failed").textContent = results.failed;
+
+    const decision = document.getElementById("decision");
+
+    if (results.failed > 0) {
+        decision.textContent =
+            "Further investigation required. One or more regression tests failed.";
+    } else if (results.total === 4 && results.passed === 4) {
+        decision.textContent =
+            "All simulated regression tests passed. The fix is validated in this demonstration.";
+    } else {
+        decision.textContent =
+            "Testing is incomplete. Execute all regression scenarios.";
+    }
+}
+
+
+document.getElementById("runTests").addEventListener("click", function() {
+
+    
+const defectEnabled =
+    document.getElementById("simulateDefect").checked;
+
+function isValidEmail(email) {
+    const trimmedEmail = email.trim();
+
+    // Simulate a validation defect
+    if (defectEnabled && email.length > 0 && trimmedEmail === "") {
+        return true;
+    }
+
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail);
+}
+
+
+    // RT-001: Valid email should be accepted
+    const test1 = isValidEmail("qa.tester@example.com");
+    record("rt001", test1);
+
+    // RT-002: Empty email should be rejected
+    const test2 = !isValidEmail("");
+    record("rt002", test2);
+
+    // RT-003: Invalid email should be rejected
+    const test3 = !isValidEmail("invalid-email");
+    record("rt003", test3);
+
+    // RT-004: Whitespace-only email should be rejected
+    const test4 = !isValidEmail("   ");
+    record("rt004", test4);
+
+    // Show the actual test outcome
+    const allPassed = test1 && test2 && test3 && test4;
+    const defectStatus = document.getElementById("defectStatus");
+
+if (defectEnabled && !test4) {
+    defectStatus.textContent = "Open — simulated defect detected.";
+} else if (!defectEnabled && allPassed) {
+    defectStatus.textContent = "Resolved — all regression tests passed.";
+} else {
+    defectStatus.textContent = "Further investigation required.";
+}
+
+    if (allPassed) {
+        showAppMessage(
+            "Regression suite completed. All four validation tests passed.",
+            true
+        );
+    } else {
+        showAppMessage(
+            "Regression suite completed. One or more tests failed.",
+            false
+        );
+    }
+
+    updateSummary();
+});
+
+
+document.getElementById("resetTests").addEventListener("click", function() {
+    results.total = 0;
+    results.passed = 0;
+    results.failed = 0;
+
+    ["rt001", "rt002", "rt003", "rt004"].forEach(function(id) {
+        const element = document.getElementById(id);
+        element.textContent = "Not run";
+        element.className = "status";
+        delete element.dataset.run;
+        delete element.dataset.result;
+    });
+
+    document.getElementById("total").textContent = 0;
+document.getElementById("passed").textContent = 0;
+
+    document.getElementById("decision").textContent =
+        "Run the regression tests to generate a QA recommendation.";
+
+    document.getElementById("appMessage").className = "message";
+    document.getElementById("appMessage").textContent = "";
+});
+</script>
+
+</body>
+</html>

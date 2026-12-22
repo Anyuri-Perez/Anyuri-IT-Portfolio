@@ -1,0 +1,732 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QA Testing Lab | Anyuri Perez</title>
+
+<style>
+:root {
+    --background: #080e1c;
+    --panel: #101a2d;
+    --border: #263650;
+    --blue: #60a5fa;
+    --text: #edf3ff;
+    --muted: #a8b7cc;
+    --green: #34d399;
+    --red: #fb7185;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+}
+
+header {
+    padding: 20px 6%;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.logo span {
+    color: var(--blue);
+}
+
+header a {
+    color: var(--blue);
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1150px;
+    margin: auto;
+    padding: 55px 25px;
+}
+
+.eyebrow {
+    color: var(--blue);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 43px);
+    margin: 8px 0;
+}
+
+.subtitle {
+    color: var(--muted);
+    max-width: 700px;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    padding: 25px;
+}
+
+.card h2 {
+    font-size: 19px;
+    margin-top: 0;
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    margin: 16px 0 6px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #080e1c;
+    color: white;
+    font-size: 15px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 17px;
+    font-weight: bold;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.primary {
+    width: 100%;
+    margin-top: 20px;
+    background: #367df0;
+    color: white;
+}
+
+.primary:hover {
+    background: #2563eb;
+}
+
+.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.result {
+    display: none;
+    margin-top: 17px;
+    padding: 13px;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+.result.success {
+    display: block;
+    color: var(--green);
+    background: #064e3b33;
+    border: 1px solid #34d39966;
+}
+
+.result.failure {
+    display: block;
+    color: var(--red);
+    background: #88133733;
+    border: 1px solid #fb718566;
+}
+
+.credentials {
+    margin-top: 18px;
+    padding: 13px;
+    background: #080e1c;
+    border-radius: 8px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.test-list {
+    display: grid;
+    gap: 12px;
+}
+
+.test {
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.test strong {
+    font-size: 13px;
+}
+
+.test small {
+    color: var(--muted);
+    display: block;
+}
+
+.status {
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+}
+
+.status.pass {
+    color: var(--green);
+}
+
+.status.fail {
+    color: var(--red);
+}
+
+.instructions {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 20px;
+}
+
+.summary {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.metric {
+    background: #080e1c;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px;
+    text-align: center;
+}
+
+.metric strong {
+    display: block;
+    color: var(--blue);
+    font-size: 25px;
+}
+
+.metric span {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+footer {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 13px;
+}
+
+@media (max-width: 750px) {
+    .layout {
+        grid-template-columns: 1fr;
+    }
+
+    .container {
+        padding: 35px 18px;
+    }
+
+    .test {
+        align-items: flex-start;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AP<span>.</span></div>
+<a href="../index.html">← Back to Portfolio</a></header>
+
+<main class="container">
+
+    <div class="eyebrow">PORTFOLIO PROJECT / QUALITY ASSURANCE</div>
+
+    <h1>Interactive QA Testing Lab</h1>
+
+    <p class="subtitle">
+        A simulated login application demonstrating manual functional
+        testing, positive and negative test scenarios, input validation,
+        and defect documentation.
+    </p>
+
+    <div class="layout">
+
+        <section class="card">
+
+            <h2>Sample Login Application</h2>
+
+            <p class="subtitle">
+                Test the login functionality using different inputs.
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+                <input
+                    id="email"
+                    type="text"
+                    placeholder="Enter email address"
+                >
+
+                <label for="password">Password</label>
+                <input
+                    id="password"
+                    type="password"
+                    placeholder="Enter password"
+                >
+
+                <button class="primary" type="submit">
+                    Sign In
+                </button>
+
+            </form>
+
+            <div id="result" class="result" role="status" aria-live="polite"></div>
+
+            <div class="credentials">
+                <strong>Test credentials</strong><br>
+                Email: testuser@example.com<br>
+                Password: Test1234
+            </div>
+
+            <p class="instructions">
+                This is a simulated application. No real account or
+                personal information is used.
+            </p>
+
+        </section>
+
+        <section class="card">
+
+            <h2>Test Execution</h2>
+
+            <p class="subtitle">
+                Execute the scenarios and observe the application response.
+            </p>
+
+            <div class="test-list">
+
+                <div class="test">
+                    <div>
+                        <strong>TC-001: Valid Login</strong>
+                        <small>Correct email and password</small>
+                    </div>
+                    <span id="tc001" class="status">Not run</span>
+                </div>
+
+                <div class="test">
+                    <div>
+                        <strong>TC-002: Invalid Password</strong>
+                        <small>Correct email, incorrect password</small>
+                    </div>
+                    <span id="tc002" class="status">Not run</span>
+                </div>
+
+                <div class="test">
+                    <div>
+                        <strong>TC-003: Empty Fields</strong>
+                        <small>Submit without entering information</small>
+                    </div>
+                    <span id="tc003" class="status">Not run</span>
+                </div>
+
+                <div class="test">
+                    <div>
+                        <strong>TC-004: Invalid Email Format</strong>
+                        <small>Enter an incorrectly formatted email</small>
+                    </div>
+                    <span id="tc004" class="status">Not run</span>
+                </div>
+
+                <div class="test">
+                    <div>
+                        <strong>TC-005: Empty Password</strong>
+                        <small>Enter email without password</small>
+                    </div>
+                    <span id="tc005" class="status">Not run</span>
+                </div>
+
+            </div>
+
+            <div class="summary">
+                <div class="metric">
+                    <strong id="total">0</strong>
+                    <span>EXECUTED</span>
+                </div>
+
+                <div class="metric">
+                    <strong id="passed">0</strong>
+                    <span>PASSED</span>
+                </div>
+
+                <div class="metric">
+                    <strong id="failed">0</strong>
+                    <span>FAILED</span>
+                </div>
+            </div>
+
+            <button class="secondary" id="reset" style="margin-top:18px;">
+                Reset Test Results
+            </button>
+
+        </section>
+
+    </div>
+
+    <section class="card" style="margin-top:25px;">
+
+        <h2>QA Testing Notes</h2>
+
+        <p class="subtitle">
+            Expected behavior: the application should accept valid
+            credentials and reject invalid or incomplete information
+            with an appropriate message.
+        </p>
+
+        <p class="instructions">
+            Testing scope: functional testing, input validation,
+            positive testing, negative testing, and error handling.
+            Test results are recorded as scenarios are executed.
+        </p>
+
+    </section>
+
+<section class="card" style="margin-top:25px;">
+
+    <div class="eyebrow">DEFECT MANAGEMENT / SAMPLE REPORT</div>
+
+    <h2>Bug Report & Documentation</h2>
+
+    <p class="subtitle">
+        Example of how a software defect can be documented
+        during functional testing.
+    </p>
+
+    <div style="border:1px solid var(--border);
+                border-radius:10px;
+                padding:20px;
+                margin-top:20px;">
+
+        <div style="display:flex; justify-content:space-between;
+                    flex-wrap:wrap; gap:10px;">
+
+            <strong style="color:var(--blue);">BUG-001</strong>
+
+            <span style="color:var(--red); font-size:13px;">
+                Severity: Medium
+            </span>
+
+        </div>
+
+        <h3>Password field accepts spaces only</h3>
+
+        <p class="subtitle">
+            The login form may accept a password containing only
+            whitespace characters instead of displaying a validation
+            message.
+        </p>
+
+        <hr style="border-color:var(--border);">
+
+        <p><strong>Priority:</strong> Medium</p>
+
+        <p><strong>Environment:</strong> Simulated web application</p>
+
+        <p><strong>Precondition:</strong> Login page is open.</p>
+
+        <h4>Steps to Reproduce</h4>
+
+        <ol>
+            <li>Open the sample login application.</li>
+            <li>Enter a valid email address.</li>
+            <li>Enter only spaces in the password field.</li>
+            <li>Select Sign In.</li>
+        </ol>
+
+        <h4>Expected Result</h4>
+
+        <p class="subtitle">
+            The application should reject whitespace-only passwords
+            and display a validation message.
+        </p>
+
+        <h4>Actual Result</h4>
+
+        <p class="subtitle">
+            Example defect scenario: the application processes the
+            whitespace-only password without the expected validation.
+        </p>
+
+        <div style="display:flex; gap:10px; flex-wrap:wrap;
+                    margin-top:20px;">
+
+            <span class="project-status">Status: Open</span>
+
+            <span class="project-status">Type: Validation</span>
+
+            <span class="project-status">Example defect</span>
+
+        </div>
+
+    </div>
+
+    <p class="instructions">
+        Note: BUG-001 is a simulated documentation example,
+        not a defect confirmed in the current login application.
+    </p>
+
+</section>
+
+<section class="card" style="margin-top:25px;">
+
+    <div class="eyebrow">QA DOCUMENTATION / TEST EXECUTION</div>
+
+    <h2>Test Case Documentation</h2>
+
+    <p class="subtitle">
+        Functional test cases documenting test scenarios,
+        expected behavior, actual results, and execution status.
+    </p>
+
+    <div style="overflow-x:auto; margin-top:22px;">
+
+        <table style="width:100%; border-collapse:collapse; min-width:650px;">
+
+            <thead>
+                <tr style="text-align:left; color:var(--blue);
+                           border-bottom:1px solid var(--border);">
+                    <th style="padding:13px;">Test ID</th>
+                    <th style="padding:13px;">Test Scenario</th>
+                    <th style="padding:13px;">Expected Result</th>
+                    <th style="padding:13px;">Actual Result</th>
+                    <th style="padding:13px;">Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:13px;">TC-001</td>
+                    <td style="padding:13px;">Valid login</td>
+                    <td style="padding:13px;">Access granted</td>
+                    <td style="padding:13px;">Login successful</td>
+                    <td style="padding:13px; color:var(--green);">PASS</td>
+                </tr>
+
+                <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:13px;">TC-002</td>
+                    <td style="padding:13px;">Invalid password</td>
+                    <td style="padding:13px;">Login rejected</td>
+                    <td style="padding:13px;">Error displayed</td>
+                    <td style="padding:13px; color:var(--green);">PASS</td>
+                </tr>
+
+                <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:13px;">TC-003</td>
+                    <td style="padding:13px;">Empty fields</td>
+                    <td style="padding:13px;">Validation displayed</td>
+                    <td style="padding:13px;">Submission rejected</td>
+                    <td style="padding:13px; color:var(--green);">PASS</td>
+                </tr>
+
+                <tr style="border-bottom:1px solid var(--border);">
+                    <td style="padding:13px;">TC-004</td>
+                    <td style="padding:13px;">Invalid email</td>
+                    <td style="padding:13px;">Format rejected</td>
+                    <td style="padding:13px;">Validation displayed</td>
+                    <td style="padding:13px; color:var(--green);">PASS</td>
+                </tr>
+
+                <tr>
+                    <td style="padding:13px;">TC-005</td>
+                    <td style="padding:13px;">Empty password</td>
+                    <td style="padding:13px;">Password required</td>
+                    <td style="padding:13px;">Validation displayed</td>
+                    <td style="padding:13px; color:var(--green);">PASS</td>
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+    <div class="summary">
+        <div class="metric">
+            <strong>5</strong>
+            <span>TEST CASES</span>
+        </div>
+
+        <div class="metric">
+            <strong>5</strong>
+            <span>PASSED</span>
+        </div>
+
+        <div class="metric">
+            <strong>0</strong>
+            <span>FAILED</span>
+        </div>
+    </div>
+
+    <p class="instructions">
+        Execution results reflect the five scenarios demonstrated
+        in this simulated QA application.
+    </p>
+
+</section>
+
+</main>
+
+<footer>
+    QA Testing Demonstration | Created by Anyuri Perez
+</footer>
+
+<script>
+const validEmail = "testuser@example.com";
+const validPassword = "Test1234";
+
+const form = document.getElementById("loginForm");
+const emailInput = document.getElementById("email");
+const passwordInput = document.getElementById("password");
+const result = document.getElementById("result");
+
+const counts = {
+    total: 0,
+    passed: 0,
+    failed: 0
+};
+
+function recordTest(id, passed) {
+    const badge = document.getElementById(id);
+
+    if (badge.dataset.run !== "true") {
+        counts.total++;
+    } else {
+        counts.passed -= badge.dataset.result === "pass" ? 1 : 0;
+        counts.failed -= badge.dataset.result === "fail" ? 1 : 0;
+    }
+
+    if (passed) {
+        counts.passed++;
+        badge.textContent = "PASS";
+        badge.className = "status pass";
+        badge.dataset.result = "pass";
+    } else {
+        counts.failed++;
+        badge.textContent = "FAIL";
+        badge.className = "status fail";
+        badge.dataset.result = "fail";
+    }
+
+    badge.dataset.run = "true";
+
+    document.getElementById("total").textContent = counts.total;
+    document.getElementById("passed").textContent = counts.passed;
+    document.getElementById("failed").textContent = counts.failed;
+}
+
+function showResult(message, success) {
+    result.textContent = message;
+    result.className = success ? "result success" : "result failure";
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+    const password = passwordInput.value;
+
+    if (!email && !password) {
+        recordTest("tc003", true);
+        showResult("Validation passed: both fields are required.", false);
+        return;
+    }
+
+    if (!email) {
+        showResult("Please enter an email address.", false);
+        return;
+    }
+
+    if (!password) {
+        recordTest("tc005", true);
+        showResult("Validation passed: password is required.", false);
+        return;
+    }
+
+    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    if (!emailPattern.test(email)) {
+        recordTest("tc004", true);
+        showResult("Validation passed: invalid email format rejected.", false);
+        return;
+    }
+
+    if (email === validEmail && password === validPassword) {
+        recordTest("tc001", true);
+        showResult("Login successful! Valid credentials accepted.", true);
+        return;
+    }
+
+    if (email === validEmail && password !== validPassword) {
+        recordTest("tc002", true);
+        showResult("Validation passed: incorrect password rejected.", false);
+        return;
+    }
+
+    showResult("Login failed: the supplied credentials are not recognized.", false);
+});
+
+document.getElementById("reset").addEventListener("click", function() {
+    counts.total = 0;
+    counts.passed = 0;
+    counts.failed = 0;
+
+    ["tc001", "tc002", "tc003", "tc004", "tc005"].forEach(function(id) {
+        const badge = document.getElementById(id);
+        badge.textContent = "Not run";
+        badge.className = "status";
+        delete badge.dataset.run;
+        delete badge.dataset.result;
+    });
+
+    document.getElementById("total").textContent = "0";
+    document.getElementById("passed").textContent = "0";
+    document.getElementById("failed").textContent = "0";
+
+    result.textContent = "";
+    result.className = "result";
+    form.reset();
+});
+</script>
+
+</body>
+</html>

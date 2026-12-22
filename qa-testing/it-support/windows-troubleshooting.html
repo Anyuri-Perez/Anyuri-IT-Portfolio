@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Windows Troubleshooting Lab | Anyuri Perez</title>
+
+<style>
+:root {
+    --background:#080e1c;
+    --panel:#101a2d;
+    --border:#263650;
+    --blue:#60a5fa;
+    --text:#edf3ff;
+    --muted:#a8b7cc;
+    --green:#34d399;
+    --red:#fb7185;
+    --yellow:#fbbf24;
+}
+* {box-sizing:border-box}
+body {
+    margin:0;
+    background:var(--background);
+    color:var(--text);
+    font-family:Arial,sans-serif;
+    line-height:1.6;
+}
+header {
+    padding:20px 6%;
+    border-bottom:1px solid var(--border);
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.logo {font-size:27px;font-weight:800}
+.logo span {color:var(--blue)}
+header a {color:var(--blue);text-decoration:none}
+.container {max-width:1100px;margin:auto;padding:48px 24px}
+.eyebrow {color:var(--blue);font-size:12px;font-weight:bold;letter-spacing:2px}
+h1 {font-size:clamp(29px,5vw,42px);margin:8px 0}
+h2 {font-size:20px}
+.subtitle {color:var(--muted)}
+.grid {display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:30px}
+.card {background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:24px}
+button,select {
+    padding:12px 15px;
+    border-radius:7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+button {border:0}
+.primary {background:#367df0;color:white}
+.secondary {background:transparent;border:1px solid var(--border);color:var(--text)}
+select {
+    width:100%;
+    background:#080e1c;
+    color:white;
+    border:1px solid var(--border);
+    margin:10px 0 15px;
+}
+.info {
+    background:#080e1c;
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:8px;
+    margin-top:12px;
+}
+.info strong {color:var(--blue);display:block}
+.output {
+    background:#050a13;
+    color:#a7f3d0;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:17px;
+    margin-top:17px;
+    min-height:115px;
+    font-family:Consolas,monospace;
+    font-size:13px;
+    white-space:pre-wrap;
+}
+.result {
+    display:none;
+    padding:13px;
+    margin-top:15px;
+    border-radius:8px;
+}
+.result.visible {display:block}
+.good {color:var(--green);background:#064e3b33}
+.bad {color:var(--red);background:#88133733}
+.warning {color:var(--yellow);background:#78350f33}
+.test {
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    padding:13px;
+    border-bottom:1px solid var(--border);
+}
+.test small {display:block;color:var(--muted)}
+.status {font-size:12px;white-space:nowrap;color:var(--muted)}
+.pass {color:var(--green)}
+.fail {color:var(--red)}
+.summary {
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:12px;
+    margin-top:20px;
+}
+.metric {
+    background:#080e1c;
+    border:1px solid var(--border);
+    padding:14px;
+    border-radius:8px;
+    text-align:center;
+}
+.metric strong {display:block;color:var(--blue);font-size:25px}
+.metric span {font-size:11px;color:var(--muted)}
+label {display:block;color:var(--muted);font-size:14px;margin-top:15px}
+textarea {
+    width:100%;
+    background:#080e1c;
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:13px;
+    color:white;
+    min-height:85px;
+    font:inherit;
+    margin-top:8px;
+}
+footer {
+    border-top:1px solid var(--border);
+    text-align:center;
+    padding:24px;
+    color:var(--muted);
+    font-size:13px;
+}
+@media(max-width:750px) {
+    .grid {grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">AP<span>.</span></div>
+    <a href="../../index.html">← Back to Portfolio</a>
+</header>
+
+<main class="container">
+
+    <div class="eyebrow">IT SUPPORT / WINDOWS DIAGNOSTICS</div>
+    <h1>Windows Troubleshooting Lab</h1>
+
+    <p class="subtitle">
+        An interactive troubleshooting simulation demonstrating
+        network diagnostics, DNS investigation, connectivity checks,
+        and technical documentation.
+    </p>
+
+    <div class="grid">
+
+        <section class="card">
+            <h2>Simulated Network Environment</h2>
+
+            <p class="subtitle">
+                Choose a scenario to investigate a common Windows
+                connectivity problem.
+            </p>
+
+            <label for="scenario">Select troubleshooting scenario</label>
+
+            <select id="scenario">
+                <option value="wifi">Wi-Fi connected, no internet</option>
+                <option value="dns">DNS name resolution failure</option>
+                <option value="ethernet">Ethernet connection unavailable</option>
+                <option value="gateway">Default gateway unreachable</option>
+            </select>
+
+            <button class="primary" id="loadScenario">
+                Load Scenario
+            </button>
+
+            <div class="info">
+                <strong>Reported Symptoms</strong>
+                <p id="symptoms" class="subtitle">
+                    Device shows connected to Wi-Fi, but websites
+                    cannot be accessed.
+                </p>
+            </div>
+
+            <div class="info">
+                <strong>Simulated Device Status</strong>
+                <p id="deviceStatus" class="subtitle">
+                    Wi-Fi: Connected<br>
+                    Internet: Unavailable
+                </p>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2>Diagnostic Command Center</h2>
+
+            <p class="subtitle">
+                Select a diagnostic tool to inspect the simulated
+                system response.
+            </p>
+
+            <label for="command">Windows diagnostic command</label>
+
+            <select id="command">
+                <option value="ipconfig">ipconfig /all</option>
+                <option value="ping">ping 8.8.8.8</option>
+                <option value="dns">nslookup example.com</option>
+                <option value="flush">ipconfig /flushdns</option>
+            </select>
+
+            <button class="primary" id="runCommand">
+                Run Diagnostic
+            </button>
+
+            <div class="output" id="output">
+                C:\Users\Technician&gt; Ready for diagnostic command...
+            </div>
+
+            <p class="subtitle" style="font-size:12px">
+                These are simulated command responses. No commands
+                are executed on your actual computer.
+            </p>
+        </section>
+
+    </div>
+
+    <section class="card" style="margin-top:22px">
+
+        <h2>Troubleshooting Assessment</h2>
+
+        <p class="subtitle">
+            Select the most likely cause of the reported issue.
+            Then check your answer.
+        </p>
+
+        <label for="diagnosis">What is the likely cause?</label>
+
+        <select id="diagnosis">
+            <option value="">Choose a diagnosis</option>
+            <option value="dns">DNS resolution problem</option>
+            <option value="adapter">Network adapter issue</option>
+            <option value="gateway">Default gateway connectivity issue</option>
+            <option value="internet">Upstream internet connection issue</option>
+        </select>
+
+        <button class="primary" id="checkDiagnosis">
+            Check Diagnosis
+        </button>
+
+        <div id="diagnosisResult" class="result" role="status" aria-live="polite"></div>
+
+    </section>
+
+    <section class="card" style="margin-top:22px">
+
+        <h2>Diagnostic Test Results</h2>
+
+        <div class="test">
+            <div>
+                <strong>NT-001: Network Configuration</strong>
+                <small>Inspect IP address and network adapter details.</small>
+            </div>
+            <span id="nt001" class="status">Not run</span>
+        </div>
+
+        <div class="test">
+            <div>
+                <strong>NT-002: IP Connectivity</strong>
+                <small>Check connectivity to an external IP address.</small>
+            </div>
+            <span id="nt002" class="status">Not run</span>
+        </div>
+
+        <div class="test">
+            <div>
+                <strong>NT-003: DNS Resolution</strong>
+                <small>Check domain name resolution.</small>
+            </div>
+            <span id="nt003" class="status">Not run</span>
+        </div>
+
+        <div class="test">
+            <div>
+                <strong>NT-004: Diagnosis</strong>
+                <small>Identify the most likely root cause.</small>
+            </div>
+            <span id="nt004" class="status">Not run</span>
+        </div>
+
+        <div class="summary">
+            <div class="metric">
+                <strong id="total">0</strong>
+                <span>EXECUTED</span>
+            </div>
+            <div class="metric">
+                <strong id="passed">0</strong>
+                <span>PASSED</span>
+            </div>
+            <div class="metric">
+                <strong id="failed">0</strong>
+                <span>FAILED</span>
+            </div>
+        </div>
+
+        <button class="secondary" id="reset" style="margin-top:18px">
+            Reset Results
+        </button>
+
+    </section>
+
+    <section class="card" style="margin-top:22px">
+
+        <h2>IT Support Troubleshooting Report</h2>
+
+        <p class="subtitle">
+            Document the symptoms, investigation, and resolution
+            as you would in a technical support ticket.
+        </p>
+
+        <label for="reportSymptoms">Reported Symptoms</label>
+        <textarea id="reportSymptoms" placeholder="Describe the reported issue..."></textarea>
+
+        <label for="reportFindings">Diagnostic Findings</label>
+        <textarea id="reportFindings" placeholder="Document commands used and findings..."></textarea>
+
+        <label for="reportResolution">Recommended Resolution</label>
+        <textarea id="reportResolution" placeholder="Describe the troubleshooting steps or resolution..."></textarea>
+
+        <button class="primary" id="generateReport">
+            Generate Troubleshooting Report
+        </button>
+
+        <div id="reportOutput" class="output" style="display:none"></div>
+
+    </section>
+
+</main>
+
+<footer>
+    Windows Troubleshooting Demonstration | Created by Anyuri Perez
+</footer>
+
+<script>
+const scenarios = {
+    wifi: {
+        symptoms: "Device shows connected to Wi-Fi, but websites cannot be accessed.",
+        status: "Wi-Fi: Connected\nInternet: Unavailable",
+        diagnosis: "internet",
+        ip: "IPv4 Address: 192.168.1.105\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1\nDNS Server: 192.168.1.1",
+        ping: "Pinging 8.8.8.8...\nRequest timed out.\nRequest timed out.\nPackets: Sent = 4, Received = 0, Lost = 4 (100% loss)",
+        dns: "Server: 192.168.1.1\nAddress: 192.168.1.1\nDNS request timed out.",
+        flush: "Windows IP Configuration\nSuccessfully flushed the DNS Resolver Cache.",
+        tests: [true, false, true]
+    },
+    dns: {
+        symptoms: "Device has network connectivity, but domain names cannot be resolved.",
+        status: "Network: Connected\nIP Connectivity: Available\nDNS Resolution: Failing",
+        diagnosis: "dns",
+        ip: "IPv4 Address: 192.168.1.105\nDefault Gateway: 192.168.1.1\nDNS Server: 0.0.0.0",
+        ping: "Pinging 8.8.8.8...\nReply from 8.8.8.8: bytes=32 time=18ms TTL=117\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)",
+        dns: "DNS request timed out.\nServer could not resolve example.com.",
+        flush: "Windows IP Configuration\nSuccessfully flushed the DNS Resolver Cache.",
+        tests: [true, true, false]
+    },
+    ethernet: {
+        symptoms: "The Ethernet connection is unavailable even though Wi-Fi works.",
+        status: "Wi-Fi: Connected\nEthernet: Disconnected\nInternet: Available through Wi-Fi",
+        diagnosis: "adapter",
+        ip: "Ethernet adapter:\nMedia State: Media disconnected\nWi-Fi adapter:\nIPv4 Address: 192.168.1.105",
+        ping: "Pinging 8.8.8.8...\nReply from 8.8.8.8: bytes=32 time=18ms TTL=117\nPackets: Sent = 4, Received = 4, Lost = 0 (0% loss)",
+        dns: "Server: 192.168.1.1\nName: example.com\nAddress: 93.184.216.34",
+        flush: "Windows IP Configuration\nSuccessfully flushed the DNS Resolver Cache.",
+        tests: [false, true, true]
+    },
+    gateway: {
+        symptoms: "The device has an IP address but cannot communicate with its default gateway.",
+        status: "Network: Connected\nIP Address: Assigned\nDefault Gateway: Unreachable",
+        diagnosis: "gateway",
+        ip: "IPv4 Address: 192.168.1.105\nSubnet Mask: 255.255.255.0\nDefault Gateway: 192.168.1.1",
+        ping: "Pinging 192.168.1.1...\nDestination host unreachable.\nPackets: Sent = 4, Received = 0, Lost = 4 (100% loss)",
+        dns: "DNS lookup could not complete because the gateway is unreachable.",
+        flush: "Windows IP Configuration\nSuccessfully flushed the DNS Resolver Cache.",
+        tests: [true, false, true]
+    }
+};
+
+let current = "wifi";
+let results = {};
+let counts = {total:0, passed:0, failed:0};
+
+function loadScenario() {
+    current = document.getElementById("scenario").value;
+    const s = scenarios[current];
+
+    document.getElementById("symptoms").textContent = s.symptoms;
+    document.getElementById("deviceStatus").textContent = s.status;
+
+    document.getElementById("output").textContent =
+        "C:\\Users\\Technician> Scenario loaded.\nSelect a diagnostic command to investigate.";
+
+    document.getElementById("diagnosis").value = "";
+    document.getElementById("diagnosisResult").className = "result";
+    document.getElementById("diagnosisResult").textContent = "";
+
+    resetResults();
+}
+
+function runCommand() {
+    const command = document.getElementById("command").value;
+    const s = scenarios[current];
+    let response = "";
+
+    if (command === "ipconfig") response = s.ip;
+    if (command === "ping") response = s.ping;
+    if (command === "dns") response = s.dns;
+    if (command === "flush") response = s.flush;
+
+    document.getElementById("output").textContent =
+        "C:\\Users\\Technician> " + command + "\n\n" + response;
+
+    if (command === "ipconfig") record("nt001", true);
+    if (command === "ping") record("nt002", s.tests[1]);
+    if (command === "dns") record("nt003", s.tests[2]);
+}
+
+function record(id, passed) {
+    const previous = results[id];
+
+    if (previous !== undefined) {
+        counts.passed -= previous ? 1 : 0;
+        counts.failed -= previous ? 0 : 1;
+    } else {
+        counts.total++;
+    }
+
+    results[id] = passed;
+
+    const element = document.getElementById(id);
+    element.textContent = passed ? "PASS" : "FAIL";
+    element.className = passed ? "status pass" : "status fail";
+
+    updateCounts();
+}
+
+function updateCounts() {
+    counts.passed = Object.values(results).filter(Boolean).length;
+    counts.failed = Object.values(results).filter(value => !value).length;
+    counts.total = Object.keys(results).length;
+
+    document.getElementById("total").textContent = counts.total;
+    document.getElementById("passed").textContent = counts.passed;
+    document.getElementById("failed").textContent = counts.failed;
+}
+
+function resetResults() {
+    results = {};
+    counts = {total:0, passed:0, failed:0};
+
+    ["nt001","nt002","nt003","nt004"].forEach(id => {
+        const element = document.getElementById(id);
+        element.textContent = "Not run";
+        element.className = "status";
+    });
+
+    updateCounts();
+}
+
+function checkDiagnosis() {
+    const selected = document.getElementById("diagnosis").value;
+    const correct = scenarios[current].diagnosis;
+    const box = document.getElementById("diagnosisResult");
+
+    if (!selected) {
+        box.textContent = "Please select a diagnosis first.";
+        box.className = "result visible warning";
+        return;
+    }
+
+    const passed = selected === correct;
+
+    record("nt004", passed);
+
+    const explanations = {
+        wifi: "The simulated device cannot reach the internet even though Wi-Fi is connected. Investigate the upstream connection and router.",
+        dns: "The device can reach an IP address, but domain name resolution fails. Investigate DNS configuration and server availability.",
+        ethernet: "The Ethernet adapter reports disconnected. Check the physical cable, port, adapter status, and driver.",
+        gateway: "The default gateway is unreachable. Check the network adapter, local connection, and router."
+    };
+
+    box.textContent = passed
+        ? "Correct diagnosis! " + explanations[current]
+        : "Not quite. Review the diagnostic output and try again.";
+
+    box.className = passed
+        ? "result visible good"
+        : "result visible bad";
+}
+
+function generateReport() {
+    const symptoms = document.getElementById("reportSymptoms").value.trim();
+    const findings = document.getElementById("reportFindings").value.trim();
+    const resolution = document.getElementById("reportResolution").value.trim();
+
+    if (!symptoms || !findings || !resolution) {
+        alert("Please complete all three report fields.");
+        return;
+    }
+
+    const report =
+        "IT SUPPORT TROUBLESHOOTING REPORT\n" +
+        "================================\n\n" +
+        "Scenario: " + document.getElementById("scenario").selectedOptions[0].text + "\n\n" +
+        "REPORTED SYMPTOMS\n" + symptoms + "\n\n" +
+        "DIAGNOSTIC FINDINGS\n" + findings + "\n\n" +
+        "RECOMMENDED RESOLUTION\n" + resolution + "\n\n" +
+        "TEST RESULTS\n" +
+        "Executed: " + counts.total + "\n" +
+        "Passed: " + counts.passed + "\n" +
+        "Failed: " + counts.failed + "\n\n" +
+        "Created by: Anyuri Perez\n" +
+        "Demonstration environment: Simulated";
+
+    const output = document.getElementById("reportOutput");
+    output.textContent = report;
+    output.style.display = "block";
+}
+
+document.getElementById("loadScenario").addEventListener("click", loadScenario);
+document.getElementById("runCommand").addEventListener("click", runCommand);
+document.getElementById("checkDiagnosis").addEventListener("click", checkDiagnosis);
+document.getElementById("reset").addEventListener("click", resetResults);
+document.getElementById("generateReport").addEventListener("click", generateReport);
+
+loadScenario();
+</script>
+
+</body>
+</html>
